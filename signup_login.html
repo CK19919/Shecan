@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | She Can Foundation</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .form-container {
+      max-width: 400px;
+      margin: 3rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #d6336c;
+    }
+
+    .form-container input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .form-container button {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #ff758c, #ff7eb3);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .form-container button:hover {
+      opacity: 0.9;
+    }
+
+    .form-switch {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .form-switch a {
+      color: #d6336c;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content align-center justify-between flex">
+      <a href="dashboard.html"><h2>She Can Foundation</h2></a>
+      <nav class="flex align-center justify-between">
+        <ul class="nav-links flex justify-between align-center">
+          <li><a href="dashboard.html">Home</a></li>
+          <li><a href="Leaderboard.html">Leaderboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="form-container">
+      <h2 id="form-title">Login</h2>
+      <form id="auth-form" method="POST" action="/login">
+        <input type="text" name="username" id="username" placeholder="Username" required/>
+        <input type="password" name="password" id="password" placeholder="Password" required/>
+        <button type="submit">Login</button>
+      </form>
+      <div class="form-switch">
+        <span id="form-switch-text">Don't have an account? <a href="#" id="switch-link">Sign up</a></span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const switchLink = document.getElementById('switch-link');
+    const formTitle = document.getElementById('form-title');
+    const form = document.getElementById('auth-form');
+    const passwordField = document.getElementById('password');
+    const usernameField = document.getElementById('username');
+    const switchText = document.getElementById('form-switch-text');
+
+    let isLogin = true;
+
+    switchLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      isLogin = !isLogin;
+
+      if (!isLogin) {
+        formTitle.textContent = 'Sign Up';
+        form.action = '/signup';
+        switchText.innerHTML = 'Already have an account? <a href="#" id="switch-link">Login</a>';
+        passwordField.placeholder = "Create password";
+      } else {
+        formTitle.textContent = 'Login';
+        form.action = '/login';
+        switchText.innerHTML = "Don't have an account? <a href=\"#\" id=\"switch-link\">Sign up</a>";
+        passwordField.placeholder = "Password";
+      }
+
+      // Reassign event listener because innerHTML was reset
+      document.getElementById('switch-link').addEventListener('click', switchLinkClickHandler);
+    });
+
+    function switchLinkClickHandler(e) {
+      switchLink.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    }
+  </script>
+</body>
+</html>

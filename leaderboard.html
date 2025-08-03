@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Leaderboard | She Can Foundation</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+  <style>
+    .leaderboard-section {
+  padding: 40px;
+  text-align: center;
+}
+
+.leaderboard-table {
+  margin: 0 auto;
+  width: 80%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.leaderboard-table th, .leaderboard-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.leaderboard-table th {
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  color: white;
+}
+
+.leaderboard-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content align-center justify-between flex">
+      <a href="dashboard.html" class="align-center justify-between">
+        <h2>She can Foundation</h2>
+      </a>
+      <nav class="flex align-center justify-between">
+        <ul class="nav-links flex justify-between align-center">
+          <li><a href="dashboard.html" class="nd">Home</a></li>
+          <li><a href="Leaderboard.html" class="nd">Leaderboard</a></li>
+          <li><a href="signup_login.html" class="nd">Login/Signup</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="leaderboard-section">
+      <h1>Top Donors</h1>
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Email</th>
+            <th>Total Donation (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <!-- JS will fill this -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content align-center justify-between">
+      <p>&copy; 2023 She Can Foundation. All rights reserved.</p>
+      <ul>
+        <li><a href="https://www.facebook.com" target="_blank">Facebook</a></li>
+        <li><a href="https://www.twitter.com" target="_blank">Twitter</a></li>
+        <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
